@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import ScreenCard from '../components/ScreenCard.astro';
+import Thumb from '../components/Thumb.astro';
+import { GROUPS, SCREENS, SITE, bySlug } from '../data/screens';
+
+const heroScreens = ['windows-10-blue-screen', 'tip-screen', 'broken-screen'].map((slug) => bySlug(slug)!);
+
+const fun = SCREENS.filter((s) => s.group === 'fun');
+const colors = SCREENS.filter((s) => s.group === 'color');
+const tools = SCREENS.filter((s) => s.group === 'tools');
+
+const title = 'Fullscreen Screens & Pranks - Tip Screen, Fake Update, Broken Screen';
+const description = 'Fullscreen screens that work instantly: a tip screen, fake Windows update and blue screen pranks, a cracked screen, the DVD screensaver, solid colours and a dead pixel test. Free, no sign-up.';
+
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, publisher: { '@type': 'Organization', name: 'ToolZoneX', url: SITE.mainSite } },
+  {
+    '@context': 'https://schema.org', '@type': 'ItemList',
+    itemListElement: SCREENS.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: `${SITE.url}/${s.slug}` })),
+  },
+];
+---
+<Base title={title} description={description} path="" jsonLd={jsonLd}>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <h1>Fullscreen screens and harmless pranks.</h1>
+      <p>Each one works the moment it loads. Customise it if you like, go fullscreen, and send the link to a friend. Free, no sign-up, nothing to install.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="/windows-11-update-screen">Try the fake update</a>
+        <a class="btn" href="/tip-screen">Make a tip screen</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      {heroScreens.map((s, i) => (
+        <a href={`/${s.slug}`} class={`hero-tile t${i}`} tabindex="-1"><Thumb screen={s} /></a>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap hub-section" aria-labelledby="g-fun">
+    <div class="hub-head"><h2 id="g-fun">{GROUPS[0].title}</h2><p>{GROUPS[0].intro}</p></div>
+    <div class="cards">
+      {fun.map((s) => <ScreenCard screen={s} />)}
+    </div>
+  </section>
+
+  <section class="wrap hub-section" aria-labelledby="g-color">
+    <div class="hub-head"><h2 id="g-color">{GROUPS[1].title}</h2><p>{GROUPS[1].intro}</p></div>
+    <div class="swatches">
+      {colors.map((s) => (
+        <a class="swatch" href={`/${s.slug}`}><i style={`background:${s.swatch}`} />{s.short}</a>
+      ))}
+      <form class="swatch custom-color" action="/white-screen" method="get">
+        <label for="custom-color" class="custom-color-box">
+          <input id="custom-color" type="color" value="#c8f135" aria-label="Pick any colour" />
+        </label>
+        <span>Any colour</span>
+      </form>
+    </div>
+  </section>
+
+  <section class="wrap hub-section" aria-labelledby="g-tools">
+    <div class="hub-head"><h2 id="g-tools">{GROUPS[2].title}</h2><p>{GROUPS[2].intro}</p></div>
+    <div class="cards">
+      {tools.map((s) => <ScreenCard screen={s} />)}
+    </div>
+  </section>
+
+  <section class="wrap hub-section hub-about">
+    <h2>How it works</h2>
+    <div class="prose">
+      <p>Every screen runs entirely in your browser. Press <kbd>F</kbd> or the Go fullscreen button to fill the display, and <kbd>Esc</kbd> (or a back swipe on a phone) to leave. While a screen is fullscreen it keeps the display awake and hides the pointer.</p>
+      <p>Settings are saved in the link itself, so a tip screen with your own heading, or a blue screen with a particular stop code, can be sent to someone and opens exactly as you set it up. The pranks are harmless: nothing is installed or changed, and Esc ends them instantly.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // "Any colour": open the white screen page with the picked colour.
+  const input = document.getElementById('custom-color') as HTMLInputElement | null;
+  input?.addEventListener('change', () => {
+    window.location.href = `/white-screen#color=${input.value.replace('#', '')}`;
+  });
+</script>
+
+<style>
+  .hero { padding: var(--s7) var(--gutter) var(--s7); display: grid; gap: var(--s7); align-items: center; }
+  @media (min-width: 960px) { .hero { grid-template-columns: 1fr 1fr; padding-top: var(--s8); padding-bottom: var(--s8); } }
+  .hero-copy { display: grid; gap: var(--s4); justify-items: start; }
+  .hero h1 { font-size: clamp(2rem, 1.3rem + 3.4vw, 3.6rem); letter-spacing: -0.035em; max-width: 16ch; line-height: 1.02; }
+  .hero p { color: var(--muted); font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem); max-width: 52ch; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s2); }
+  .hero-art { position: relative; aspect-ratio: 5 / 4; width: 100%; max-width: 560px; justify-self: center; }
+  .hero-tile { position: absolute; width: 68%; border-radius: 14px; padding: 6px; background: linear-gradient(180deg, #1d1d26, #121218); border: 1px solid var(--line); box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.85); transition: transform 300ms var(--ease); }
+  .hero-tile :global(.thumb) { border-radius: 9px; }
+  .hero-tile.t0 { left: 0; top: 4%; transform: rotate(-6deg); }
+  .hero-tile.t1 { right: 0; top: 18%; transform: rotate(4deg); z-index: 2; }
+  .hero-tile.t2 { left: 12%; bottom: 0; transform: rotate(-1deg); z-index: 1; }
+  .hero-art:hover .t0 { transform: rotate(-8deg) translate(-6px, -4px); }
+  .hero-art:hover .t1 { transform: rotate(6deg) translate(6px, -2px); }
+  @media (max-width: 959px) { .hero-art { max-width: 420px; } }
+  .hub-section { padding-bottom: var(--s8); }
+  .hub-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s4); margin-bottom: var(--s5); }
+  .hub-head h2 { font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem); }
+  .hub-head p { color: var(--faint); }
+  .custom-color { cursor: pointer; }
+  .custom-color-box { display: block; aspect-ratio: 4 / 3; border-radius: var(--radius); border: 1px dashed var(--line-strong); background: conic-gradient(from 90deg, #ff3b6b, #ffb03b, #c8f135, #3bd1ff, #8b5cf6, #ff3b6b); position: relative; overflow: hidden; }
+  .custom-color-box input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .custom-color-box:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .hub-about { padding-bottom: var(--s8); }
+  .hub-about h2 { font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem); margin-bottom: var(--s4); }
+</style>

@@ -1,0 +1,36 @@
+---
+// A live miniature of a screen, in plain HTML and CSS (no script). Sized in
+// container units, so it scales with the card. Movement plays on hover only.
+import type { Screen } from '../data/screens';
+
+interface Props { screen: Screen }
+const { screen: s } = Astro.props;
+const os = s.props?.os;
+const variant = s.props?.variant;
+---
+<div class={`thumb thumb--${s.island}${variant ? ` thumb--${variant}` : ''}`} style={s.island === 'color' || s.island === 'pixel' ? `background:${s.swatch}` : undefined} aria-hidden="true">
+  {s.island === 'tip' && (
+    <div class="th-tip">
+      <b>Add a Tip</b>
+      <small>Subtotal $40.00</small>
+      <div><i><em>18%</em>$7.20</i><i><em>20%</em>$8.00</i><i><em>25%</em>$10.00</i></div>
+    </div>
+  )}
+  {s.island === 'broken' && <div class="th-broken" />}
+  {s.island === 'windows' && variant === 'update' && (
+    <div class="th-win">
+      <span class="win-dots anim"><span /><span /><span /><span /><span /></span>
+      <p>Working on updates&nbsp;37% complete</p>
+      <small>{os === 11 ? "Don't turn off your PC. This will take a while." : "Don't turn off your computer"}</small>
+    </div>
+  )}
+  {s.island === 'windows' && variant === 'bsod' && (
+    <div class="th-bsod">
+      <span class="sad">:(</span>
+      <p>Your PC ran into a problem and needs to restart.</p>
+      <small>42% complete</small>
+    </div>
+  )}
+  {s.island === 'dvd' && <div class="th-dvd"><span class="anim">DVD</span></div>}
+  {s.island === 'color' && s.props?.light && <div class="th-light" />}
+</div>

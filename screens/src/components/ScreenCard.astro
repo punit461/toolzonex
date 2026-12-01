@@ -1,0 +1,15 @@
+---
+import Thumb from './Thumb.astro';
+import type { Screen } from '../data/screens';
+
+interface Props { screen: Screen; headingLevel?: 'h2' | 'h3' }
+const { screen, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+<a class="card" href={`/${screen.slug}`}>
+  <Thumb screen={screen} />
+  <div class="card-body">
+    <H>{screen.short.charAt(0).toUpperCase() + screen.short.slice(1)}</H>
+    <p>{screen.tagline}</p>
+  </div>
+</a>
