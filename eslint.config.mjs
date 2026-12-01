@@ -12,7 +12,7 @@ const compat = new FlatCompat({
 const eslintConfig = [
   ...compat.extends('next/core-web-vitals', 'next/typescript'),
   {
-    ignores: ['AIPomodaro/**', 'archive/**', '.next/**', 'out/**', '.agent/**', '.superpowers/**'],
+    ignores: ['AIPomodaro/**', 'archive/**', 'screens/**', '.next/**', 'out/**', '.agent/**', '.superpowers/**'],
   },
 ]
 

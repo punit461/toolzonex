@@ -1,0 +1,54 @@
+---
+import BrandMark from './BrandMark.astro';
+import { GROUPS, SCREENS } from '../data/screens';
+
+interface Props { current?: string }
+const { current } = Astro.props;
+---
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="ToolZoneX Screens, home">
+      <BrandMark />
+      <span>Screens <small>by ToolZoneX</small></span>
+    </a>
+    <details class="switcher">
+      <summary>
+        All screens
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </summary>
+      <nav class="switcher-menu" aria-label="All screens">
+        {GROUPS.map((g) => (
+          <div>
+            <h2>{g.title}</h2>
+            <ul>
+              {SCREENS.filter((s) => s.group === g.id).map((s) => (
+                <li>
+                  <a href={`/${s.slug}`} aria-current={s.slug === current ? 'page' : undefined}>
+                    <span class="dot" style={`background:${s.swatch}`} />
+                    {s.short}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  // Close the switcher on outside click or Escape (details has neither built in).
+  const menu = document.querySelector<HTMLDetailsElement>('.switcher');
+  if (menu) {
+    document.addEventListener('click', (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>

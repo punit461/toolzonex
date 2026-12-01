@@ -1,0 +1,15 @@
+---
+import { SITE } from '../data/screens';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap">
+    <p>© {year} ToolZoneX. Everything runs in your browser; nothing you type or upload is sent anywhere.</p>
+    <nav aria-label="Footer">
+      <a href={`${SITE.mainSite}/privacy-policy`}>Privacy</a>
+      <a href={`${SITE.mainSite}/terms-of-service`}>Terms</a>
+      <a href={`${SITE.mainSite}/contact`}>Contact</a>
+      <a href={SITE.mainSite}>More tools at ToolZoneX</a>
+    </nav>
+  </div>
+</footer>

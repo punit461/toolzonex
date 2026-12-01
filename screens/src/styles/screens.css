@@ -1,0 +1,112 @@
+/* The screens themselves. Everything inside .screen is sized in container
+   units (cqmin/cqw/cqh) against the screen box, so the preview is an exact
+   scaled copy of what goes fullscreen. */
+
+/* ---------- Tip screen ---------- */
+
+.tip-screen { background: #fff; color: #0d0d12; font-family: var(--font); }
+.tip { position: absolute; inset: 0; display: grid; place-items: center; padding: 5cqmin; }
+.tip-inner { width: min(88cqw, 125cqh); display: grid; justify-items: center; gap: 2.6cqmin; text-align: center; }
+.tip-h { display: block; font-size: clamp(14px, 6.2cqmin, 84px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; color: #0d0d12; }
+.tip-sub { display: block; font-size: clamp(11px, 3.3cqmin, 40px); color: #5b5b66; font-weight: 500; }
+.tip-grid { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2cqmin; margin-top: 1.6cqmin; }
+.tip-tile {
+  appearance: none; border: 0; cursor: pointer; font: inherit;
+  display: grid; gap: 0.8cqmin; justify-items: center; align-content: center;
+  padding: 4.2cqmin 1cqmin; border-radius: 2.6cqmin;
+  background: #0d0d12; color: #fff;
+  transition: transform 120ms ease, background 120ms ease;
+}
+.tip-tile:hover { background: #26262f; }
+.tip-tile:active { transform: scale(0.97); }
+.tip-tile strong { font-size: clamp(15px, 6.6cqmin, 92px); line-height: 1; letter-spacing: -0.03em; }
+.tip-tile span { font-size: clamp(11px, 3cqmin, 38px); opacity: 0.8; font-weight: 500; }
+.tip-row { width: 100%; display: grid; gap: 2.2cqmin; }
+.tip-row.two { grid-template-columns: 1fr 1fr; }
+.tip-alt {
+  appearance: none; cursor: pointer; font: 600 clamp(12px, 3.2cqmin, 40px)/1 var(--font);
+  padding: 3.4cqmin 2cqmin; border-radius: 2.6cqmin;
+  background: #fff; color: #0d0d12; border: max(1px, 0.3cqmin) solid #c9c9d1;
+}
+.tip-alt:hover { border-color: #0d0d12; }
+.tip-alt.solid { background: #0d0d12; color: #fff; border-color: #0d0d12; }
+.tip-alt.quiet { border-color: transparent; color: #5b5b66; font-weight: 500; }
+.tip-alt:disabled { opacity: 0.4; cursor: default; }
+.tip-input { display: flex; align-items: center; gap: 1.6cqmin; width: 100%; border: max(1px, 0.3cqmin) solid #c9c9d1; border-radius: 2.6cqmin; padding: 0 3cqmin; }
+.tip-input span { font-size: clamp(15px, 6cqmin, 80px); font-weight: 600; color: #5b5b66; }
+.tip-input input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #0d0d12; font: 700 clamp(15px, 6cqmin, 80px)/1.6 var(--font); }
+.tip-input:focus-within { border-color: #0d0d12; }
+.tip-done { appearance: none; border: 0; background: transparent; cursor: pointer; font: inherit; color: inherit; }
+.tip-check { width: clamp(36px, 13cqmin, 150px); height: auto; }
+.tip-check circle { fill: #16a34a; }
+.tip-check path { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; animation: tipdraw 420ms 120ms ease-out forwards; }
+@keyframes tipdraw { to { stroke-dashoffset: 0; } }
+.tip-total { font-size: clamp(14px, 5cqmin, 64px); font-weight: 700; letter-spacing: -0.02em; }
+.tip-again { font-size: clamp(10px, 2.4cqmin, 28px); color: #8a8a95; margin-top: 2cqmin; }
+.tip-screen :focus-visible { outline: max(2px, 0.4cqmin) solid #2563eb; outline-offset: 2px; }
+
+/* Tall, narrow screens (a phone held upright): tip options stack. */
+@container (orientation: portrait) {
+  .tip-inner { width: 90cqw; gap: 3cqh; }
+  .tip-h { font-size: clamp(18px, 8cqw, 60px); }
+  .tip-sub { font-size: clamp(12px, 4.4cqw, 30px); }
+  .tip-grid { grid-template-columns: 1fr; gap: 2.4cqw; }
+  .tip-tile { grid-auto-flow: column; justify-content: space-between; padding: 5cqw 6cqw; border-radius: 3.6cqw; }
+  .tip-tile strong { font-size: clamp(18px, 8cqw, 56px); }
+  .tip-tile span { font-size: clamp(13px, 5cqw, 34px); }
+  .tip-alt { font-size: clamp(13px, 4.6cqw, 30px); padding: 4.6cqw 2cqw; border-radius: 3.6cqw; }
+  .tip-input span, .tip-input input { font-size: clamp(18px, 8cqw, 56px); }
+  .tip-total { font-size: clamp(16px, 7cqw, 48px); }
+  .tip-again { font-size: clamp(11px, 3.4cqw, 22px); }
+}
+
+/* ---------- Windows five-dot spinner (screens and thumbnails) ---------- */
+
+.win-dots { position: relative; display: block; width: var(--size, 56px); height: var(--size, 56px); margin: 0 auto; }
+.win-dots > span { position: absolute; inset: 0; animation: winOrbit 5.5s infinite; }
+.win-dots > span::after { content: ''; position: absolute; left: 50%; top: 0; width: calc(var(--size, 56px) * 0.11); height: calc(var(--size, 56px) * 0.11); margin-left: calc(var(--size, 56px) * -0.055); border-radius: 50%; background: #fff; }
+.win-dots > span:nth-child(2) { animation-delay: 0.24s; }
+.win-dots > span:nth-child(3) { animation-delay: 0.48s; }
+.win-dots > span:nth-child(4) { animation-delay: 0.72s; }
+.win-dots > span:nth-child(5) { animation-delay: 0.96s; }
+@keyframes winOrbit {
+  0% { transform: rotate(225deg); opacity: 1; animation-timing-function: ease-out; }
+  7% { transform: rotate(345deg); animation-timing-function: linear; }
+  30% { transform: rotate(455deg); animation-timing-function: ease-in-out; }
+  39% { transform: rotate(690deg); animation-timing-function: linear; }
+  70% { transform: rotate(815deg); opacity: 1; animation-timing-function: ease-out; }
+  75% { transform: rotate(945deg); animation-timing-function: ease-out; }
+  76% { transform: rotate(945deg); opacity: 0; }
+  100% { transform: rotate(945deg); opacity: 0; }
+}
+
+/* ---------- Hub thumbnails ---------- */
+
+.thumb .anim, .thumb .anim > span { animation-play-state: paused; }
+.card:hover .thumb .anim, .card:hover .thumb .anim > span,
+.card:focus-visible .thumb .anim, .card:focus-visible .thumb .anim > span { animation-play-state: running; }
+
+.th-tip { position: absolute; inset: 0; background: #fff; color: #0d0d12; display: grid; place-content: center; justify-items: center; gap: 3cqh; padding: 6cqw; font-family: var(--font); }
+.th-tip b { font-size: 9cqh; letter-spacing: -0.02em; }
+.th-tip small { font-size: 5cqh; color: #5b5b66; }
+.th-tip div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4cqw; width: 78cqw; margin-top: 2cqh; }
+.th-tip i { font-style: normal; display: grid; justify-items: center; gap: 1cqh; background: #0d0d12; color: #fff; border-radius: 2.4cqw; padding: 5cqh 0; font-size: 4.6cqh; }
+.th-tip em { font-style: normal; font-weight: 700; font-size: 9cqh; line-height: 1; }
+
+.th-broken { position: absolute; inset: 0; background: url('/broken-glass-cracks.webp') 55% 45% / cover no-repeat, radial-gradient(120% 90% at 30% 20%, #20304a, #05070c 70%); background-blend-mode: screen; }
+
+.th-win, .th-bsod { position: absolute; inset: 0; background: #0078d4; color: #fff; font-family: 'Segoe UI', var(--font); }
+.th-win { display: grid; place-content: center; justify-items: center; gap: 2.6cqh; text-align: center; padding: 6cqw; }
+.th-win .win-dots { --size: 15cqh; margin-bottom: 3cqh; }
+.th-win p { font-size: 7cqh; }
+.th-win small { font-size: 4.4cqh; opacity: 0.92; }
+.th-bsod { padding: 12cqh 10cqw; display: grid; align-content: center; gap: 4cqh; }
+.th-bsod .sad { font-size: 26cqh; font-weight: 300; line-height: 0.9; }
+.th-bsod p { font-size: 6.6cqh; max-width: 70cqw; line-height: 1.25; }
+.th-bsod small { font-size: 5.4cqh; }
+
+.th-dvd { position: absolute; inset: 0; background: #000; }
+.th-dvd span { position: absolute; left: 18%; top: 22%; font: italic 900 14cqh/1 var(--font); letter-spacing: -0.04em; color: #ff3b6b; animation: thDvd 3.6s linear infinite alternate; }
+@keyframes thDvd { 0% { transform: translate(0, 0); color: #ff3b6b; } 33% { transform: translate(46cqw, 30cqh); color: #3bd1ff; } 66% { transform: translate(14cqw, 52cqh); color: #c8f135; } 100% { transform: translate(52cqw, 4cqh); color: #ffb03b; } }
+
+.th-light { position: absolute; inset: 0; background: radial-gradient(60% 70% at 50% 50%, #fffdf8 0%, #fff3df 55%, #ffe2b8 100%); }

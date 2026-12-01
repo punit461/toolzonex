@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import ScreenCard from '../components/ScreenCard.astro';
+import { bySlug, type Screen } from '../data/screens';
+
+const picks = ['tip-screen', 'windows-11-update-screen', 'broken-screen'].map(bySlug).filter((s): s is Screen => !!s);
+---
+<Base title="Screen not found - ToolZoneX Screens" description="This screen does not exist. Try one of these instead." path="/404" noindex>
+  <section class="wrap" style="padding: var(--s8) var(--gutter); display: grid; gap: var(--s6);">
+    <div style="display:grid; gap: var(--s3);">
+      <h1 style="font-size: clamp(1.8rem, 1.3rem + 2vw, 2.6rem);">This screen doesn’t exist.</h1>
+      <p style="color: var(--muted);">The link may be old or mistyped. These ones work:</p>
+    </div>
+    <div class="cards">{picks.map((s) => <ScreenCard screen={s} />)}</div>
+    <p><a class="btn" href="/">See all screens</a></p>
+  </section>
+</Base>

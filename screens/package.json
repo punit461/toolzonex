@@ -1,0 +1,19 @@
+{
+  "name": "toolzonex-screens",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fullscreen screens and harmless pranks — screens.toolzonex.com",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/postbuild.mjs",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/preact": "6.1.6",
+    "astro": "7.4.12",
+    "preact": "10.29.8",
+    "qrcode-generator": "2.0.4"
+  }
+}
