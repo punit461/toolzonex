@@ -65,5 +65,7 @@ const adClient = import.meta.env.PUBLIC_ADSENSE_CLIENT as string | undefined;
       <slot />
     </main>
     <Footer />
+    <!-- Cloudflare Web Analytics (cookieless; site token is public by design) -->
+    <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a35d81c200944bb1ab9923132d2ce993"}'></script>
   </body>
 </html>
