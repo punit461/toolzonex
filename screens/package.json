@@ -15,5 +15,9 @@
     "astro": "7.4.12",
     "preact": "10.29.8",
     "qrcode-generator": "2.0.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
   }
 }

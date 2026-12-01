@@ -3,20 +3,22 @@ import Base from '../layouts/Base.astro';
 import ScreenCard from '../components/ScreenCard.astro';
 import AdSlot from '../components/AdSlot.astro';
 import TipScreen from '../islands/TipScreen';
+import BrokenScreen from '../islands/BrokenScreen';
+import WindowsScreen from '../islands/WindowsScreen';
+import DvdScreensaver from '../islands/DvdScreensaver';
+import ColorScreen from '../islands/ColorScreen';
+import DeadPixelTest from '../islands/DeadPixelTest';
 import { SCREENS, SITE, bySlug, type Screen } from '../data/screens';
 
-// Islands that exist so far. Screens whose island isn't built yet get no page.
-const BUILT = new Set(['tip']);
-
 export function getStaticPaths() {
-  return SCREENS.filter((s) => ['tip'].includes(s.island)).map((s) => ({ params: { slug: s.slug }, props: { screen: s } }));
+  return SCREENS.map((s) => ({ params: { slug: s.slug }, props: { screen: s } }));
 }
 
 interface Props { screen: Screen }
 const { screen: s } = Astro.props;
 const url = `${SITE.url}/${s.slug}`;
 const related = s.related.map(bySlug).filter((r): r is Screen => !!r);
-void BUILT;
+const p = s.props ?? {};
 
 const jsonLd = [
   {
@@ -50,6 +52,11 @@ const jsonLd = [
     </div>
 
     {s.island === 'tip' && <TipScreen client:load />}
+    {s.island === 'broken' && <BrokenScreen client:load />}
+    {s.island === 'windows' && <WindowsScreen client:load os={Number(p.os)} variant={String(p.variant)} />}
+    {s.island === 'dvd' && <DvdScreensaver client:load />}
+    {s.island === 'color' && <ColorScreen client:load color={String(p.color)} name={String(p.name)} light={p.light ? 1 : 0} />}
+    {s.island === 'pixel' && <DeadPixelTest client:load />}
 
     <div class="below">
       <section aria-labelledby="how">

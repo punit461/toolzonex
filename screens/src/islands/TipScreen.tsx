@@ -92,7 +92,7 @@ export default function TipScreen() {
           <p class="tip-sub">Subtotal {money(bill)}</p>
           <div class="tip-grid">
             {s.tips.map((pct, i) => (
-              <button type="button" class="tip-tile" key={i} aria-label={`${pct}% tip, ${money(amounts[i])}`} onClick={() => setStage({ kind: 'done', tip: amounts[i] })}>
+              <button type="button" class="tip-tile" key={i} aria-label={`${pct}% ${money(amounts[i])}`} onClick={() => setStage({ kind: 'done', tip: amounts[i] })}>
                 <strong>{pct}%</strong>
                 <span>{money(amounts[i])}</span>
               </button>

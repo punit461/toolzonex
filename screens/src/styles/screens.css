@@ -95,11 +95,11 @@
 
 .th-broken { position: absolute; inset: 0; background: url('/broken-glass-cracks.webp') 55% 45% / cover no-repeat, radial-gradient(120% 90% at 30% 20%, #20304a, #05070c 70%); background-blend-mode: screen; }
 
-.th-win, .th-bsod { position: absolute; inset: 0; background: #0078d4; color: #fff; font-family: 'Segoe UI', var(--font); }
+.th-win, .th-bsod { position: absolute; inset: 0; background: #0067c0; color: #fff; font-family: 'Segoe UI', var(--font); }
 .th-win { display: grid; place-content: center; justify-items: center; gap: 2.6cqh; text-align: center; padding: 6cqw; }
 .th-win .win-dots { --size: 15cqh; margin-bottom: 3cqh; }
 .th-win p { font-size: 7cqh; }
-.th-win small { font-size: 4.4cqh; opacity: 0.92; }
+.th-win small { font-size: 4.4cqh; }
 .th-bsod { padding: 12cqh 10cqw; display: grid; align-content: center; gap: 4cqh; }
 .th-bsod .sad { font-size: 26cqh; font-weight: 300; line-height: 0.9; }
 .th-bsod p { font-size: 6.6cqh; max-width: 70cqw; line-height: 1.25; }
@@ -110,3 +110,62 @@
 @keyframes thDvd { 0% { transform: translate(0, 0); color: #ff3b6b; } 33% { transform: translate(46cqw, 30cqh); color: #3bd1ff; } 66% { transform: translate(14cqw, 52cqh); color: #c8f135; } 100% { transform: translate(52cqw, 4cqh); color: #ffb03b; } }
 
 .th-light { position: absolute; inset: 0; background: radial-gradient(60% 70% at 50% 50%, #fffdf8 0%, #fff3df 55%, #ffe2b8 100%); }
+
+/* ---------- Broken screen ---------- */
+
+.broken-screen { background: #0a0a0a; touch-action: manipulation; }
+.broken { position: absolute; inset: 0; cursor: crosshair; overflow: hidden; }
+.broken-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; }
+/* "screen" blending drops the photo's black glass and keeps only the white cracks. */
+.crack { position: absolute; max-width: none; mix-blend-mode: screen; pointer-events: none; user-select: none; }
+
+/* ---------- Windows ---------- */
+
+.windows-screen { background: #0078d4; color: #fff; }
+.win { position: absolute; inset: 0; background: #0078d4; color: #fff; font-family: 'Segoe UI', system-ui, Arial, sans-serif; display: flex; flex-direction: column; justify-content: center; padding: 8cqh 9cqw; }
+.win.black { background: #000; }
+.win p { margin: 0; }
+.win-update { text-align: center; display: grid; justify-items: center; gap: 1.6cqmin; }
+.win-update .win-dots { --size: 9cqmin; margin-bottom: 5cqmin; }
+.win-big { font-size: clamp(13px, 3.6cqmin, 40px); font-weight: 400; }
+.win-small { font-size: clamp(10px, 2.2cqmin, 22px); }
+.win-bsod { max-width: 78cqw; display: grid; gap: 3.2cqmin; }
+.win-sad { font-size: clamp(40px, 17cqmin, 190px); font-weight: 300; line-height: 1; }
+.win-lead { font-size: clamp(13px, 3.6cqmin, 38px); line-height: 1.3; }
+.win-pct { font-size: clamp(13px, 3.6cqmin, 38px); margin-bottom: 1.5cqmin !important; }
+.win-help { display: flex; gap: 2.6cqmin; align-items: flex-start; }
+.win-qr { width: clamp(44px, 11cqmin, 130px); height: auto; flex: none; }
+.win-fine { font-size: clamp(9px, 1.9cqmin, 19px); line-height: 1.45; }
+.win-help div { display: grid; gap: 1.6cqmin; }
+.win.black .win-bsod { gap: 5cqmin; }
+.win.black .win-lead { font-size: clamp(14px, 4.4cqmin, 46px); }
+
+/* ---------- DVD ---------- */
+
+.dvd-screen { background: #000; }
+.dvd { position: absolute; inset: 0; overflow: hidden; background: #000; }
+.dvd-logo { position: absolute; top: 0; left: 0; will-change: transform; user-select: none; }
+.dvd-logo span { display: block; font: italic 900 clamp(22px, 9cqmin, 120px)/1 var(--font); letter-spacing: -0.04em; white-space: nowrap; transition: color 120ms linear; }
+.dvd-logo img { display: block; height: clamp(36px, 13cqmin, 150px); width: auto; max-width: none; pointer-events: none; }
+.dvd-count { position: absolute; right: 2cqmin; bottom: 2cqmin; color: rgba(255, 255, 255, 0.55); font: 600 clamp(10px, 1.8cqmin, 18px)/1 var(--mono); display: flex; align-items: center; gap: 1cqmin; }
+.dvd-count b { color: #fff; }
+.dvd-hit { color: #c8f135; animation: dvdHit 1.6s ease-out forwards; }
+@keyframes dvdHit { 0% { opacity: 0; transform: translateY(6px); } 15%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* ---------- Colour and lighting ---------- */
+
+.color { position: absolute; inset: 0; display: grid; place-items: center; cursor: pointer; transition: background 200ms ease; }
+.color-dim { position: absolute; inset: 0; background: #000; pointer-events: none; }
+.color-hint { position: relative; font: 500 clamp(12px, 2.4cqmin, 18px)/1.3 var(--font); }
+.color-screen.is-fs .color, .color-screen:fullscreen .color { cursor: inherit; }
+
+/* ---------- Dead pixel test ---------- */
+
+.pixel { position: absolute; inset: 0; display: grid; place-items: center; }
+.pixel-label { position: absolute; top: 3cqmin; left: 0; right: 0; text-align: center; font: 600 clamp(11px, 2.2cqmin, 18px)/1 var(--font); opacity: 0.65; }
+.pixel-screen.is-fs .pixel-label, .pixel-screen:fullscreen .pixel-label { animation: pixelLabel 1.8s ease forwards; }
+@keyframes pixelLabel { 0%, 60% { opacity: 0.65; } 100% { opacity: 0; } }
+.pixel-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid currentColor; background: transparent; color: inherit; font: 400 26px/1 var(--font); cursor: pointer; opacity: 0.55; display: grid; place-items: center; padding-bottom: 3px; }
+.pixel-nav:hover, .pixel-nav:focus-visible { opacity: 1; }
+.pixel-nav.prev { left: 3cqmin; }
+.pixel-nav.next { right: 3cqmin; }
