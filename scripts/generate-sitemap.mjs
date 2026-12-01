@@ -19,6 +19,11 @@ const CLEANUP_LASTMOD = '2026-09-26T00:00:00+00:00';
 // became 301s (see src/data/blog-redirects.ts).
 const BLOG_RETIRED_LASTMOD = '2026-10-04T00:00:00+00:00';
 
+// lastmod for the screen tools' old /utilities/ URLs in sitemap-cleanup.xml:
+// the day they became 301s to screens.toolzonex.com (src/data/screens-redirects.ts).
+// Set to the deploy date of that change.
+const SCREENS_MOVED_LASTMOD = '2026-12-02T00:00:00+00:00';
+
 /**
  * Cloudflare Pages builds from a one-commit-deep clone, where
  * `git log -1 -- <file>` answers with the deploy commit for every file, so all
@@ -220,8 +225,10 @@ ${uniqueUrls
   // "Submitted URL marked 'noindex'" -- expected. Once the Pages report shows
   // them excluded, delete this block and its robots.txt line.
   const cleanupLastmod = new Map(noindexRoutes.map((route) => [route, CLEANUP_LASTMOD]));
-  for (const [from] of readRedirects()) {
+  for (const [from, to] of readRedirects()) {
     if (from === '/blog' || from.startsWith('/blog/')) cleanupLastmod.set(from, BLOG_RETIRED_LASTMOD);
+    // Screen tools that moved to screens.toolzonex.com: no page left here, only the 301.
+    else if (to.startsWith('https://screens.toolzonex.com')) cleanupLastmod.set(from, SCREENS_MOVED_LASTMOD);
   }
   const cleanupRoutes = [...cleanupLastmod.keys()].sort();
   const cleanupSitemap = `<?xml version="1.0" encoding="UTF-8"?>
