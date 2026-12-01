@@ -53,7 +53,13 @@ export function useFullscreen<T extends HTMLElement>({ cursor = 'idle' }: Fullsc
         let settled = false;
         const timer = window.setTimeout(() => { if (!settled && !nativeFullscreenElement()) enterPseudo(); }, 1000);
         el.requestFullscreen({ navigationUI: 'hide' })
-          .then(() => { settled = true; window.clearTimeout(timer); })
+          .then(() => {
+            settled = true;
+            window.clearTimeout(timer);
+            // Granted after the fallback already pinned the screen: drop the
+            // pinned mode (popping its history entry) so only native remains.
+            if (isPseudoRef.current) window.history.back();
+          })
           .catch(() => { settled = true; window.clearTimeout(timer); enterPseudo(); });
       } else if (el.webkitRequestFullscreen) {
         el.webkitRequestFullscreen();
