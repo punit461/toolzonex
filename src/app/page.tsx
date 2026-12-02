@@ -16,7 +16,7 @@ interface DashboardTile {
 const DASHBOARD_TILES: DashboardTile[] = [
   { label: 'Finance', path: '/finance', sourceCategoryLabels: ['Finance', 'Paycheck Calculators'] },
   { label: 'Health', path: '/health', sourceCategoryLabels: ['Health'] },
-  { label: 'Utilities', path: '/utilities', sourceCategoryLabels: ['Utilities', 'Time & Productivity', 'Screens'] },
+  { label: 'Utilities', path: '/utilities', sourceCategoryLabels: ['Utilities', 'Time & Productivity'] },
   { label: 'Converters', path: '/converters', sourceCategoryLabels: ['Converters'] },
   { label: 'Text Tools', path: '/text-tools', sourceCategoryLabels: ['Text Tools'] },
   { label: 'Generators', path: '/generators', sourceCategoryLabels: ['Generators'] },

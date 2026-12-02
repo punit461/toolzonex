@@ -104,24 +104,6 @@ import tool_99 from './tools/utilities-algorithm-visualizer';
 import tool_100 from './tools/utilities-alphabet-learning-tool';
 import tool_101 from './tools/utilities-number-to-words-converter';
 import tool_102 from './tools/utilities-roman-numeral-converter';
-import tool_103 from './tools/utilities-screen-test';
-import tool_104 from './tools/utilities-tip-screen';
-import tool_105 from './tools/utilities-black-screen';
-import tool_106 from './tools/utilities-blue-screen';
-import tool_107 from './tools/utilities-green-screen';
-import tool_108 from './tools/utilities-red-screen';
-import tool_109 from './tools/utilities-orange-screen';
-import tool_110 from './tools/utilities-pink-screen';
-import tool_111 from './tools/utilities-purple-screen';
-import tool_112 from './tools/utilities-yellow-screen';
-import tool_113 from './tools/utilities-zoom-lighting-screen';
-import tool_114 from './tools/utilities-dead-pixel-test';
-import tool_115 from './tools/utilities-dvd-screensaver';
-import tool_116 from './tools/utilities-broken-screen';
-import tool_117 from './tools/utilities-windows-10-blue-screen';
-import tool_118 from './tools/utilities-windows-10-update-screen';
-import tool_119 from './tools/utilities-windows-11-blue-screen';
-import tool_120 from './tools/utilities-windows-11-update-screen';
 import tool_121 from './tools/tools-online-notepad';
 import tool_122 from './tools/tools-what-is-my-ip';
 import tool_123 from './tools/tools-whatsapp-link-generator';
@@ -1465,24 +1447,6 @@ export const toolRegistry: ToolRegistryEntry[] = [
   tool_100,
   tool_101,
   tool_102,
-  tool_103,
-  tool_104,
-  tool_105,
-  tool_106,
-  tool_107,
-  tool_108,
-  tool_109,
-  tool_110,
-  tool_111,
-  tool_112,
-  tool_113,
-  tool_114,
-  tool_115,
-  tool_116,
-  tool_117,
-  tool_118,
-  tool_119,
-  tool_120,
   tool_121,
   tool_122,
   tool_123,

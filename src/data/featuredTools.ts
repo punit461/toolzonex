@@ -16,7 +16,7 @@ import { getToolOrNull } from './toolRegistry';
  *
  * Selection came from three real signals rather than guesswork:
  *  - Search Console query data (measured impressions/position), which is why
- *    tip-screen, readability, dividend-yield, markup, team-name-generator,
+ *    readability, dividend-yield, markup, team-name-generator,
  *    lorem-ipsum, roman-numeral, character-counter, hex-to-rgb,
  *    wheel-of-fortune, what-is-my-ip, body-fat, keyword-density,
  *    time-duration, average and VAT are here;
@@ -64,7 +64,6 @@ const CURATED_ROUTES: Record<string, string[]> = {
     '/utilities/probability-calculator',
     '/utilities/gpa-calculator',
     '/utilities/tip-calculator',
-    '/utilities/tip-screen',
     '/utilities/stopwatch',
   ],
   'Text & Content': [

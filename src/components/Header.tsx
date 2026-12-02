@@ -46,7 +46,7 @@ interface NavCategory {
 const NAV_GROUPS: { label: string; sourceCategories: string[] }[] = [
   { label: 'AI Tools', sourceCategories: ['AI'] },
   { label: 'Finance & Health', sourceCategories: ['Finance', 'Paycheck Calculators', 'Health'] },
-  { label: 'Math & Utilities', sourceCategories: ['Time & Productivity', 'Utilities', 'Screens'] },
+  { label: 'Math & Utilities', sourceCategories: ['Time & Productivity', 'Utilities'] },
   { label: 'Text & Content', sourceCategories: ['Text Tools', 'Generators'] },
   { label: 'Dev & Converters', sourceCategories: ['Converters', 'Developer Tools'] },
   { label: 'Web Tools', sourceCategories: ['Tools', 'PDF Tools'] },
@@ -62,7 +62,6 @@ const CATEGORY_DASHBOARD_ROUTES: Record<string, string> = {
   Health: '/health',
   Utilities: '/utilities',
   'Time & Productivity': '/utilities',
-  Screens: '/utilities',
   Converters: '/converters',
   'Text Tools': '/text-tools',
   Generators: '/generators',

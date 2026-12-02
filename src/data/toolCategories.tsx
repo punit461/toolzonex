@@ -27,7 +27,6 @@ const CATEGORY_COLORS: Record<string, string> = {
   Health: '#057a55',
   'Time & Productivity': '#eab308',
   Utilities: '#7e3af2',
-  Screens: '#0d9488',
   Tools: '#c27803',
   'PDF Tools': '#dc2626',
   'Text Tools': '#0284c7',

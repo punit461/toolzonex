@@ -90,6 +90,8 @@ const COLUMNS: { heading: string; links: [string, string][] }[][] = [
         ['Web Tools', '/tools'],
         ['PDF Tools', '/tools/pdf-tools'],
         ['AI Tools', '/ai'],
+        // The screen tools and pranks moved to their own site (2026-12).
+        ['Screens & Pranks', 'https://screens.toolzonex.com'],
       ],
     },
   ],
