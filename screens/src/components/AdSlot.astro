@@ -1,14 +1,18 @@
 ---
-// One responsive AdSense unit, below the content, never on or near the stage.
-// Renders nothing until PUBLIC_ADSENSE_CLIENT is set at build time, so an
-// unapproved account means no empty box and no layout shift.
+// One responsive AdSense display unit, below the content, never on or near the
+// stage. It needs both the publisher id and a display ad unit id (created in
+// AdSense → Ads → By ad unit once the site is approved). Without the unit id it
+// renders nothing: an <ins> with no data-ad-slot never fills, and an empty
+// "Advertisement" box on every page is exactly what a reviewer reads as a
+// low-value page. Auto ads still work from the head script in Base.astro.
 const client = import.meta.env.PUBLIC_ADSENSE_CLIENT as string | undefined;
+const slot = import.meta.env.PUBLIC_ADSENSE_SLOT as string | undefined;
 ---
-{client && (
+{client && slot && (
   <aside class="ad-slot" aria-label="Advertisement">
     <div style="width:100%">
       <div class="label">Advertisement</div>
-      <ins class="adsbygoogle" style="display:block;width:100%;min-height:250px" data-ad-client={client} data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <ins class="adsbygoogle" style="display:block;width:100%;min-height:250px" data-ad-client={client} data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true"></ins>
     </div>
     <script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
   </aside>

@@ -59,6 +59,14 @@ const sections: LegalSection[] = [
           controller under the EU and UK GDPR where those laws apply.
         </p>
         <p>
+          This policy also covers our fullscreen screens site,{' '}
+          <MuiLink href="https://screens.toolzonex.com">screens.toolzonex.com</MuiLink>. It works the same way: no
+          accounts, the settings you choose are kept in the page address, and images you add (a broken-screen
+          background or a DVD logo) are shown from your own device and never uploaded. It remembers your light or
+          dark theme choice in your browser’s local storage, and uses the same Cloudflare Web Analytics and Google
+          AdSense described below.
+        </p>
+        <p>
           Contact for anything in this policy, including privacy requests and grievances: <Mail />. {OPERATOR_NAME}{' '}
           handles these personally and also acts as grievance officer.
         </p>
